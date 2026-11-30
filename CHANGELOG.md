@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.40
+
+- build(deps): bump github.com/steadybit/extension-kit
+- chore: remove invalid artifacthub.io/images annotation
+- ci: CLA check with a GitHub App token (#164)
+- ci: restart test environments without the deployer token (#167)
+- ci: stop passing unused secrets to the shared workflow (#166)
+
 ## v1.0.39
 
 - build(deps): bump the steadybit group with 3 updates
