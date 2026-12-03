@@ -147,6 +147,23 @@ func Test_DeleteMaintenanceWindow_RequestFails(t *testing.T) {
 	assert.Error(t, err)
 }
 
+func Test_DeleteMaintenanceWindow_Non2xx(t *testing.T) {
+	srv := newStaticServer(t, http.StatusForbidden, `{"error":"forbidden"}`)
+	spec := Specification{ApiBaseUrl: srv.URL, ApiToken: "X"}
+	_, err := spec.DeleteMaintenanceWindow(context.Background(), "mw-123")
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "403")
+	assert.Contains(t, err.Error(), "forbidden")
+}
+
+func Test_DeleteMaintenanceWindow_NotFoundIsNoError(t *testing.T) {
+	srv := newStaticServer(t, http.StatusNotFound, `{"error":"not found"}`)
+	spec := Specification{ApiBaseUrl: srv.URL, ApiToken: "X"}
+	resp, err := spec.DeleteMaintenanceWindow(context.Background(), "mw-123")
+	require.NoError(t, err)
+	assert.Equal(t, http.StatusNotFound, resp.StatusCode)
+}
+
 func Test_GetProblems_Errors(t *testing.T) {
 	t.Run("request fails", func(t *testing.T) {
 		spec := unreachableSpec(t)

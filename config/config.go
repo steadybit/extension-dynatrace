@@ -145,8 +145,15 @@ func (s *Specification) CreateMaintenanceWindow(_ context.Context, maintenanceWi
 }
 
 func (s *Specification) DeleteMaintenanceWindow(_ context.Context, maintenanceWindowId string) (*http.Response, error) {
-	_, response, err := s.do(fmt.Sprintf("%s/v2/settings/objects/%s", s.ApiBaseUrl, maintenanceWindowId), "DELETE", nil)
-	return response, err
+	responseBody, response, err := s.do(fmt.Sprintf("%s/v2/settings/objects/%s", s.ApiBaseUrl, maintenanceWindowId), "DELETE", nil)
+	if err != nil {
+		return response, err
+	}
+	// A 404 means the maintenance window is already gone; the caller reports it as such.
+	if response.StatusCode != http.StatusNotFound && (response.StatusCode < 200 || response.StatusCode > 299) {
+		return response, fmt.Errorf("unexpected response code %d: %s", response.StatusCode, strings.TrimSpace(string(responseBody)))
+	}
+	return response, nil
 }
 
 func (s *Specification) GetProblems(_ context.Context, from time.Time, entitySelector *string) ([]types.Problem, *http.Response, error) {
