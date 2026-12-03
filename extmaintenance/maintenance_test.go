@@ -108,3 +108,20 @@ func TestCreateMaintenanceWindowStopSuccess(t *testing.T) {
 	require.Nil(t, err)
 	require.Equal(t, "Maintenance window deleted. (id this-is-the-id)", (*result.Messages)[0].Message)
 }
+
+func TestCreateMaintenanceWindowStopAlreadyDeleted(t *testing.T) {
+	// Given
+	mockedApi := new(dynatraceApiMock)
+	mockedApi.On("DeleteMaintenanceWindow", mock.Anything, mock.Anything).Return(new(http.Response{
+		StatusCode: 404,
+	}), nil).Once()
+
+	state := CreateMaintenanceWindowState{MaintenanceWindowId: new("this-is-the-id")}
+
+	// When
+	result, err := DeleteMaintenanceWindow(context.Background(), &state, mockedApi)
+
+	// Then
+	require.Nil(t, err)
+	require.Equal(t, "Maintenance window was already deleted. (id this-is-the-id)", (*result.Messages)[0].Message)
+}
