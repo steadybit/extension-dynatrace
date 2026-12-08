@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: stopping a maintenance window reports an error if it can't be deleted
+
 ## v1.0.40
 
 - build(deps): bump github.com/steadybit/extension-kit
