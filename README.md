@@ -29,7 +29,7 @@ extensions:
 
 When installed as linux package this configuration is in`/etc/steadybit/extension-dynatrace`.
 
-## Dynatrace Permissions
+## Dynatrace permissions
 
 The extension requires the following scopes:
 - `entities.read`
@@ -120,7 +120,7 @@ extraEnv:
     value: /etc/ssl/extra-certs:/etc/ssl/certs
 ```
 
-### Linux Package
+### Linux package
 
 Please use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
@@ -145,7 +145,7 @@ This can be set via helm using the extraEnv variable
 --set "extraEnv[0].value=https:\\user:pwd@CompanyProxy.com:8888"
 ```
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 - are printed during the startup of the extension
