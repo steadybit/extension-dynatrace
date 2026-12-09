@@ -430,7 +430,7 @@ func Test_onExperimentStepStarted(t *testing.T) {
 				StartTime: new(int64(1609459260000)),
 				EndTime:   new(int64(1609459260000)),
 				EventType: "CUSTOM_INFO",
-				Title:     "Steadybit experiment 'ExperimentKey / 42' - Attack 'custom label' started - Target 'test'",
+				Title:     "Steadybit experiment 'ExperimentKey / 42' - attack 'custom label' started - target 'test'",
 			},
 		},
 	}

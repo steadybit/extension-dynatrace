@@ -152,7 +152,7 @@ func onExperimentTargetStarted(event *event_kit_api.EventRequestBody) (*types.Ev
 
 		return &types.EventIngest{
 			EventType: "CUSTOM_INFO",
-			Title: fmt.Sprintf("Steadybit experiment '%s / %g' - Attack '%s' started - Target '%s'",
+			Title: fmt.Sprintf("Steadybit experiment '%s / %g' - attack '%s' started - target '%s'",
 				event.ExperimentStepTargetExecution.ExperimentKey,
 				event.ExperimentStepTargetExecution.ExecutionId,
 				getActionName(stepExecution),
@@ -187,7 +187,7 @@ func onExperimentTargetCompleted(event *event_kit_api.EventRequestBody) (*types.
 
 		return &types.EventIngest{
 			EventType: "CUSTOM_INFO",
-			Title: fmt.Sprintf("Steadybit experiment '%s / %g' - Attack '%s' ended - Target '%s'",
+			Title: fmt.Sprintf("Steadybit experiment '%s / %g' - attack '%s' ended - target '%s'",
 				event.ExperimentStepTargetExecution.ExperimentKey,
 				event.ExperimentStepTargetExecution.ExecutionId,
 				getActionName(stepExecution),

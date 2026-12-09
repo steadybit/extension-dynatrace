@@ -283,7 +283,7 @@ func Test_onExperimentTargetCompleted(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, &types.EventIngest{
 		EventType: "CUSTOM_INFO",
-		Title:     "Steadybit experiment 'EXP-1 / 7' - Attack 'Stress CPU' ended - Target 'host-1'",
+		Title:     "Steadybit experiment 'EXP-1 / 7' - attack 'Stress CPU' ended - target 'host-1'",
 		Properties: map[string]string{
 			"steadybit.environment.name":       "prod",
 			"steadybit.experiment.key":         "EXP-1",
