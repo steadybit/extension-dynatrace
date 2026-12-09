@@ -81,7 +81,7 @@ func TestCreateMaintenanceWindowStartSuccess(t *testing.T) {
 	require.Nil(t, err)
 	require.Nil(t, result.State)
 	require.Equal(t, "this-is-the-id", *state.MaintenanceWindowId)
-	require.Equal(t, "Maintenance window created. (id this-is-the-id)", (*result.Messages)[0].Message)
+	require.Equal(t, "Maintenance window created. (ID this-is-the-id)", (*result.Messages)[0].Message)
 }
 
 func TestCreateMaintenanceWindowStopSuccess(t *testing.T) {
@@ -106,7 +106,7 @@ func TestCreateMaintenanceWindowStopSuccess(t *testing.T) {
 
 	// Then
 	require.Nil(t, err)
-	require.Equal(t, "Maintenance window deleted. (id this-is-the-id)", (*result.Messages)[0].Message)
+	require.Equal(t, "Maintenance window deleted. (ID this-is-the-id)", (*result.Messages)[0].Message)
 }
 
 func TestCreateMaintenanceWindowStopAlreadyDeleted(t *testing.T) {
@@ -123,5 +123,5 @@ func TestCreateMaintenanceWindowStopAlreadyDeleted(t *testing.T) {
 
 	// Then
 	require.Nil(t, err)
-	require.Equal(t, "Maintenance window was already deleted. (id this-is-the-id)", (*result.Messages)[0].Message)
+	require.Equal(t, "Maintenance window was already deleted. (ID this-is-the-id)", (*result.Messages)[0].Message)
 }
