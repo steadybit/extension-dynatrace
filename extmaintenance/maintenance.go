@@ -50,8 +50,8 @@ const DontDetectProblems = "DONT_DETECT_PROBLEMS"
 func (m *CreateMaintenanceWindowAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          MaintenanceActionId,
-		Label:       "Create Maintenance Window",
-		Description: "Create a Maintenance Window for a given duration.",
+		Label:       "Create maintenance window",
+		Description: "Create a maintenance window for a given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(maintenanceActionIcon),
 		Technology:  new("Dynatrace"),

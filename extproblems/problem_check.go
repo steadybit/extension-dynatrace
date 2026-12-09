@@ -52,7 +52,7 @@ func (m *ProblemCheckAction) NewEmptyState() ProblemCheckState {
 func (m *ProblemCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ProblemCheckActionId,
-		Label:       "Problem Check",
+		Label:       "Problem check",
 		Description: "Checks for the existence of open problems in Dynatrace.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(problemCheckActionIcon),
@@ -72,8 +72,8 @@ func (m *ProblemCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "entitySelector",
-				Label:       "Entity Selector",
-				Description: new("Filter Problems by an Dynatrace entity selector. If empty, all problems are considered."),
+				Label:       "Entity selector",
+				Description: new("Filter problems by a Dynatrace entity selector. If empty, all problems are considered."),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Order:       new(2),
 				Required:    new(false),
@@ -103,7 +103,7 @@ func (m *ProblemCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "conditionCheckMode",
-				Label:        "Condition Check Mode",
+				Label:        "Condition check mode",
 				Description:  new("Should the step succeed if the condition is met at least once or all the time?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(conditionCheckModeAllTheTime),
