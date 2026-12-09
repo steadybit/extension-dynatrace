@@ -1,4 +1,4 @@
-# Dynatrace Dashboard
+# Dynatrace dashboard
 
 The file `Steadybit.json` contains a dashboard definition for Dynatrace. It can be imported into your Dynatrace environment.
 

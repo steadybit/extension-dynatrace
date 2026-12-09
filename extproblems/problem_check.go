@@ -52,7 +52,7 @@ func (m *ProblemCheckAction) NewEmptyState() ProblemCheckState {
 func (m *ProblemCheckAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          ProblemCheckActionId,
-		Label:       "Problem Check",
+		Label:       "Problem check",
 		Description: "Checks for the existence of open problems in Dynatrace.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(problemCheckActionIcon),
@@ -72,8 +72,8 @@ func (m *ProblemCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "entitySelector",
-				Label:       "Entity Selector",
-				Description: new("Filter Problems by an Dynatrace entity selector. If empty, all problems are considered."),
+				Label:       "Entity selector",
+				Description: new("Filter problems by a Dynatrace entity selector. If empty, all problems are considered."),
 				Type:        action_kit_api.ActionParameterTypeString,
 				Order:       new(2),
 				Required:    new(false),
@@ -103,7 +103,7 @@ func (m *ProblemCheckAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "conditionCheckMode",
-				Label:        "Condition Check Mode",
+				Label:        "Condition check mode",
 				Description:  new("Should the step succeed if the condition is met at least once or all the time?"),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(conditionCheckModeAllTheTime),
@@ -133,7 +133,7 @@ func (m *ProblemCheckAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.StateOverTimeWidget{
 				Type:  action_kit_api.ComSteadybitWidgetStateOverTime,
-				Title: "Dynatrace Problems",
+				Title: "Dynatrace problems",
 				Identity: action_kit_api.StateOverTimeWidgetIdentityConfig{
 					From: "dynatrace.problem.id",
 				},
@@ -214,7 +214,7 @@ func ProblemCheckStatus(ctx context.Context, state *ProblemCheckState, api Probl
 	now := time.Now()
 	problems, _, err := api.GetProblems(ctx, state.Start, state.EntitySelector)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to get problems from Dynatrace.", err)
+		return nil, extension_kit.ToError("Failed to get problems from Dynatrace", err)
 	}
 
 	completed := now.After(state.End)
@@ -225,12 +225,12 @@ func ProblemCheckStatus(ctx context.Context, state *ProblemCheckState, api Probl
 		// by then.
 		var deviationTitle, deferredTitle string
 		if state.Condition == conditionNoProblems && len(problems) > 0 {
-			deviationTitle = fmt.Sprintf("No problem expected, but %d problems found.", len(problems))
-			deferredTitle = fmt.Sprintf("No problem expected, but %d problems were found during the step.", len(problems))
+			deviationTitle = fmt.Sprintf("No problem expected, but %d problems found", len(problems))
+			deferredTitle = fmt.Sprintf("No problem expected, but %d problems were found during the step", len(problems))
 		}
 		if state.Condition == conditionAtLeastOneProblem && len(problems) == 0 {
-			deviationTitle = "At least one problem expected, but no problems found."
-			deferredTitle = "At least one problem expected, but no problems were found during the step."
+			deviationTitle = "At least one problem expected, but no problems found"
+			deferredTitle = "At least one problem expected, but no problems were found during the step"
 		}
 		if deviationTitle != "" {
 			if state.FailEarly {
@@ -262,12 +262,12 @@ func ProblemCheckStatus(ctx context.Context, state *ProblemCheckState, api Probl
 		if completed && !state.ConditionCheckSuccess {
 			if state.Condition == conditionNoProblems {
 				checkError = new(action_kit_api.ActionKitError{
-					Title:  "Expected the problems to clear at least once, but problems were present for the entire step.",
+					Title:  "Expected the problems to clear at least once, but problems were present for the entire step",
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			} else if state.Condition == conditionAtLeastOneProblem {
 				checkError = new(action_kit_api.ActionKitError{
-					Title:  "At least one problem expected, but no problems found.",
+					Title:  "At least one problem expected, but no problems found",
 					Status: extutil.Ptr(action_kit_api.Failed),
 				})
 			}
