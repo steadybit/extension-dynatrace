@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.0.41
+    created: "2026-12-10T15:03:37.882576895Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.6.0
+    description: Steadybit Dynatrace extension Helm chart for Kubernetes.
+    digest: cae0c9c3611c055c279a8d585e8a31385c103b44d26699015eaf7c7be1ab2a64
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: daniel.reuter@steadybit.com
+      name: reuda
+    name: steadybit-extension-dynatrace
+    sources:
+    - https://github.com/steadybit/extension-dynatrace
+    urls:
+    - https://github.com/steadybit/extension-dynatrace/releases/download/steadybit-extension-dynatrace-1.1.54/steadybit-extension-dynatrace-1.1.54.tgz
+    version: 1.1.54
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.0.41
     created: "2026-12-08T10:53:56.7762954Z"
     dependencies:
     - name: extensionlib
@@ -1674,4 +1700,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-dynatrace/releases/download/steadybit-extension-dynatrace-1.0.2/steadybit-extension-dynatrace-1.0.2.tgz
     version: 1.0.2
-generated: "2026-12-08T10:53:56.776468826Z"
+generated: "2026-12-10T15:03:37.882708012Z"
