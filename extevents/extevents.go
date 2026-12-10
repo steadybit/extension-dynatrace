@@ -94,7 +94,7 @@ func onExperimentStarted(event *event_kit_api.EventRequestBody) (*types.EventIng
 	addExperimentExecutionProperties(props, event.ExperimentExecution)
 	return &types.EventIngest{
 		EventType:  "CUSTOM_INFO",
-		Title:      fmt.Sprintf("Steadybit experiment '%s / %g' started", event.ExperimentExecution.ExperimentKey, event.ExperimentExecution.ExecutionId),
+		Title:      fmt.Sprintf("Steadybit experiment \"%s / %g\" started", event.ExperimentExecution.ExperimentKey, event.ExperimentExecution.ExecutionId),
 		Properties: props,
 		StartTime:  new(event.EventTime.UnixMilli()),
 		EndTime:    new(event.EventTime.UnixMilli()),
@@ -117,7 +117,7 @@ func onExperimentCompleted(event *event_kit_api.EventRequestBody) (*types.EventI
 	addExperimentExecutionProperties(props, event.ExperimentExecution)
 	return &types.EventIngest{
 		EventType:  "CUSTOM_INFO",
-		Title:      fmt.Sprintf("Steadybit experiment '%s / %g' ended", event.ExperimentExecution.ExperimentKey, event.ExperimentExecution.ExecutionId),
+		Title:      fmt.Sprintf("Steadybit experiment \"%s / %g\" ended", event.ExperimentExecution.ExperimentKey, event.ExperimentExecution.ExecutionId),
 		Properties: props,
 		StartTime:  new(event.ExperimentExecution.EndedTime.UnixMilli()),
 		EndTime:    new(event.ExperimentExecution.EndedTime.UnixMilli()),
@@ -152,7 +152,7 @@ func onExperimentTargetStarted(event *event_kit_api.EventRequestBody) (*types.Ev
 
 		return &types.EventIngest{
 			EventType: "CUSTOM_INFO",
-			Title: fmt.Sprintf("Steadybit experiment '%s / %g' - attack '%s' started - target '%s'",
+			Title: fmt.Sprintf("Steadybit experiment \"%s / %g\" - attack \"%s\" started - target \"%s\"",
 				event.ExperimentStepTargetExecution.ExperimentKey,
 				event.ExperimentStepTargetExecution.ExecutionId,
 				getActionName(stepExecution),
@@ -187,7 +187,7 @@ func onExperimentTargetCompleted(event *event_kit_api.EventRequestBody) (*types.
 
 		return &types.EventIngest{
 			EventType: "CUSTOM_INFO",
-			Title: fmt.Sprintf("Steadybit experiment '%s / %g' - attack '%s' ended - target '%s'",
+			Title: fmt.Sprintf("Steadybit experiment \"%s / %g\" - attack \"%s\" ended - target \"%s\"",
 				event.ExperimentStepTargetExecution.ExperimentKey,
 				event.ExperimentStepTargetExecution.ExecutionId,
 				getActionName(stepExecution),

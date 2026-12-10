@@ -12,7 +12,7 @@ our [Reliability Hub](https://hub.steadybit.com/extension/com.steadybit.extensio
 | Environment Variable                       | Helm value                                         | Meaning                                                                                                                                                       | Required | Default                                                   |
 |--------------------------------------------|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------------------|
 | `STEADYBIT_EXTENSION_API_BASE_URL`         | `dynatrace.apiBaseUrl`                             | The Dynatrace API Base Url, like `https://{your-environment-id}.live.dynatrace.com/api`                                                                       | yes      |                                                           |
-| `STEADYBIT_EXTENSION_UI_BASE_URL`          | `dynatrace.uiBaseUrl`                              | The Dynatrace UI Base Url, like `https://{your-environment-id}.apps.dynatrace.com/ui`                                                                         | yes      |                                                           |
+| `STEADYBIT_EXTENSION_UI_BASE_URL`          | `dynatrace.uiBaseUrl`                              | The Dynatrace UI base URL, like `https://{your-environment-id}.apps.dynatrace.com/ui`                                                                         | yes      |                                                           |
 | `STEADYBIT_EXTENSION_UI_PROBLEMS_PATH`     | `dynatrace.uiProblemsPath`                         | The Dynatrace UI Path to the problem details page. The extension will render the link to the problems like this `{uiBaseUrl}{uiProblemsPath};pid={problemId}` | yes      | /apps/dynatrace.classic.problems/#problems/problemdetails |
 | `STEADYBIT_EXTENSION_API_TOKEN`            | `dynatrace.apiToken` or `dynatrace.existingSecret` | The Dynatrace [API Token](https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authentication#create-token), see the required scopes below      | yes      |                                                           |
 | `STEADYBIT_EXTENSION_INSECURE_SKIP_VERIFY` | `dynatrace.insecureSkipVerify`                     | To not check certificate for on-prem dynatrace installations                                                                                                  | false    | false                                                     |
@@ -122,7 +122,7 @@ extraEnv:
 
 ### Linux package
 
-Please use
+Use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
 to install the extension on your Linux machine. The script will download the latest version of the extension and install
 it using the package manager.
@@ -131,7 +131,7 @@ After installing, configure the extension by editing `/etc/steadybit/extension-d
 
 ## Extension registration
 
-Make sure that the extension is registered with the agent. In most cases this is done automatically. Please refer to
+Make sure that the extension is registered with the agent. In most cases this is done automatically. See
 the [documentation](https://docs.steadybit.com/install-and-configure/install-agent/extension-registration) for more
 information about extension registration and how to verify.
 

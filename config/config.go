@@ -31,7 +31,7 @@ import (
 type Specification struct {
 	// The Dynatrace API Base Url, like 'https://{your-environment-id}.live.dynatrace.com/api' or 'https://{your-domain}/e/{your-environment-id}/api'
 	ApiBaseUrl string `json:"apiBaseUrl" split_words:"true" required:"true"`
-	// The Dynatrace UI Base Url, like 'https://{your-environment-id}.apps.dynatrace.com/ui'
+	// The Dynatrace UI base URL, like `https://{your-environment-id}.apps.dynatrace.com/ui`
 	UiBaseUrl string `json:"uiBaseUrl" split_words:"true" required:"true"`
 	// The Dynatrace UI Path to the problem details page. The extension will render the link to the problems like this '{uiBaseUrl}{uiProblemsPath};pid={problemId}'
 	UiProblemsPath string `json:"uiProblemsPath" split_words:"true" default:"/apps/dynatrace.classic.problems/#problems/problemdetails"`

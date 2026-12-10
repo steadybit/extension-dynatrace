@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: texts quote values and labels with double quotes instead of single quotes. This also changes the titles of the events sent to Dynatrace: update Dynatrace filters or alerts that match the old single-quoted titles
+- fix: the check mode parameter is called "Check mode", like in the other checks
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 
 ## v1.0.41
