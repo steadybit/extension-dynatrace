@@ -204,7 +204,7 @@ func Test_onExperimentStarted(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, &types.EventIngest{
 		EventType: "CUSTOM_INFO",
-		Title:     "Steadybit experiment 'EXP-1 / 7' started",
+		Title:     "Steadybit experiment \"EXP-1 / 7\" started",
 		Properties: map[string]string{
 			"steadybit.environment.name": "prod",
 			"steadybit.experiment.key":   "EXP-1",
@@ -235,7 +235,7 @@ func Test_onExperimentCompleted_RemovesStepExecutions(t *testing.T) {
 		}),
 	})
 	require.NoError(t, err)
-	assert.Equal(t, "Steadybit experiment 'EXP-1 / 7' ended", got.Title)
+	assert.Equal(t, "Steadybit experiment \"EXP-1 / 7\" ended", got.Title)
 	assert.Equal(t, "completed", got.Properties["steadybit.execution.state"])
 	assert.Equal(t, new(endedTime.UnixMilli()), got.StartTime)
 	assert.Equal(t, new(endedTime.UnixMilli()), got.EndTime)
@@ -283,7 +283,7 @@ func Test_onExperimentTargetCompleted(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, &types.EventIngest{
 		EventType: "CUSTOM_INFO",
-		Title:     "Steadybit experiment 'EXP-1 / 7' - attack 'Stress CPU' ended - target 'host-1'",
+		Title:     "Steadybit experiment \"EXP-1 / 7\" - attack \"Stress CPU\" ended - target \"host-1\"",
 		Properties: map[string]string{
 			"steadybit.environment.name":       "prod",
 			"steadybit.experiment.key":         "EXP-1",
