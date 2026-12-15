@@ -9,13 +9,15 @@ our [Reliability Hub](https://hub.steadybit.com/extension/com.steadybit.extensio
 
 ## Configuration
 
-| Environment Variable                       | Helm value                                         | Meaning                                                                                                                                                                                                                                                     | Required | Default                                                   |
-|--------------------------------------------|----------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------------------|
-| `STEADYBIT_EXTENSION_API_BASE_URL`         | `dynatrace.apiBaseUrl`                             | The Dynatrace API base URL, ending in `/api` and without a trailing slash, like `https://{your-environment-id}.live.dynatrace.com/api` (SaaS) or `https://{your-domain}/e/{your-environment-id}/api` (Managed), see [Dynatrace Managed](#dynatrace-managed) | yes      |                                                           |
-| `STEADYBIT_EXTENSION_UI_BASE_URL`          | `dynatrace.uiBaseUrl`                              | The Dynatrace UI base URL, without a trailing slash, like `https://{your-environment-id}.apps.dynatrace.com/ui` (SaaS) or `https://{your-domain}/e/{your-environment-id}` (Managed)                                                                         | yes      |                                                           |
-| `STEADYBIT_EXTENSION_UI_PROBLEMS_PATH`     | `dynatrace.uiProblemsPath`                         | The Dynatrace UI path to the problem details page. The extension will render the link to the problems like this `{uiBaseUrl}{uiProblemsPath};pid={problemId}`. The default fits SaaS; Dynatrace Managed needs `/#problems/problemdetails`                   | no       | /apps/dynatrace.classic.problems/#problems/problemdetails |
-| `STEADYBIT_EXTENSION_API_TOKEN`            | `dynatrace.apiToken` or `dynatrace.existingSecret` | The Dynatrace [API Token](https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authentication#create-token), see the required scopes below                                                                                                    | yes      |                                                           |
-| `STEADYBIT_EXTENSION_INSECURE_SKIP_VERIFY` | `dynatrace.insecureSkipVerify`                     | To not check certificate for on-prem dynatrace installations, see [Importing your own certificates](#importing-your-own-certificates)                                                                                                                       | no       | false                                                     |
+| Environment Variable                       | Helm value                                         | Meaning                                                                                                                                                                                                                | Required | Default                                                   |
+|--------------------------------------------|----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------------------|
+| `STEADYBIT_EXTENSION_API_BASE_URL`         | `dynatrace.apiBaseUrl`                             | The Dynatrace API base URL, ending in `/api`, like `https://{your-environment-id}.live.dynatrace.com/api`. For Managed see [Dynatrace Managed](#dynatrace-managed)                                                     | yes      |                                                           |
+| `STEADYBIT_EXTENSION_UI_BASE_URL`          | `dynatrace.uiBaseUrl`                              | The Dynatrace UI base URL, like `https://{your-environment-id}.apps.dynatrace.com/ui`. For Managed see [Dynatrace Managed](#dynatrace-managed)                                                                         | yes      |                                                           |
+| `STEADYBIT_EXTENSION_UI_PROBLEMS_PATH`     | `dynatrace.uiProblemsPath`                         | The Dynatrace UI path to the problem details page. The extension will render the link to the problems like this `{uiBaseUrl}{uiProblemsPath};pid={problemId}`. For Managed see [Dynatrace Managed](#dynatrace-managed) | no       | /apps/dynatrace.classic.problems/#problems/problemdetails |
+| `STEADYBIT_EXTENSION_API_TOKEN`            | `dynatrace.apiToken` or `dynatrace.existingSecret` | The Dynatrace [API Token](https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authentication#create-token), see the required scopes below                                                               | yes      |                                                           |
+| `STEADYBIT_EXTENSION_INSECURE_SKIP_VERIFY` | `dynatrace.insecureSkipVerify`                     | To not check certificate for on-prem dynatrace installations, see [Importing your own certificates](#importing-your-own-certificates)                                                                                  | no       | false                                                     |
+
+Give both base URLs without a trailing slash: the extension appends paths starting with `/`.
 
 Beyond the settings above, this extension supports the configuration common to all Steadybit
 extensions:
@@ -31,23 +33,18 @@ When installed as linux package this configuration is in`/etc/steadybit/extensio
 
 ## Dynatrace Managed
 
-For a Dynatrace Managed (on-premises) installation every URL contains the environment, `/e/{your-environment-id}`:
+For a Dynatrace Managed (on-premises) installation the URLs contain the environment, `/e/{your-environment-id}`:
 
-| Helm value                 | Dynatrace Managed                                      |
-|----------------------------|--------------------------------------------------------|
-| `dynatrace.apiBaseUrl`     | `https://{your-domain}/e/{your-environment-id}/api`    |
-| `dynatrace.uiBaseUrl`      | `https://{your-domain}/e/{your-environment-id}`        |
-| `dynatrace.uiProblemsPath` | `/#problems/problemdetails`                            |
+| Helm value                 | Dynatrace Managed                                   |
+|----------------------------|-----------------------------------------------------|
+| `dynatrace.apiBaseUrl`     | `https://{your-domain}/e/{your-environment-id}/api` |
+| `dynatrace.uiBaseUrl`      | `https://{your-domain}/e/{your-environment-id}`     |
+| `dynatrace.uiProblemsPath` | `/#problems/problemdetails`                         |
 
-- If the API is reached through an Environment ActiveGate, the API base URL is
-  `https://{your-activegate}:9999/e/{your-environment-id}/api`.
-- The API base URL ends in `/api`, not `/api/v2`: the extension appends the `/v2/...` paths itself.
-  Leave off the trailing slash of both base URLs, it would end up doubled in every request and link.
-- The default `uiProblemsPath` points to the Dynatrace SaaS apps, which do not exist in Managed. Without
-  overriding it, the experiments still work but the links to problems are broken. To check the value, open a
-  problem in the Dynatrace UI: its URL is `{uiBaseUrl}{uiProblemsPath};pid={problemId}`.
-- A Managed installation often uses a certificate from an internal CA, see
-  [Importing your own certificates](#importing-your-own-certificates).
+- Through an Environment ActiveGate, the API base URL is `https://{your-activegate}:9999/e/{your-environment-id}/api`.
+- The default `uiProblemsPath` only fits SaaS; with it, the links to problems are broken. To verify the value, open
+  a problem in the Dynatrace UI: its URL is `{uiBaseUrl}{uiProblemsPath};pid={problemId}`.
+- For a certificate from an internal CA, see [Importing your own certificates](#importing-your-own-certificates).
 
 ## Dynatrace permissions
 
