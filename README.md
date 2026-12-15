@@ -9,13 +9,15 @@ our [Reliability Hub](https://hub.steadybit.com/extension/com.steadybit.extensio
 
 ## Configuration
 
-| Environment Variable                       | Helm value                                         | Meaning                                                                                                                                                       | Required | Default                                                   |
-|--------------------------------------------|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------------------|
-| `STEADYBIT_EXTENSION_API_BASE_URL`         | `dynatrace.apiBaseUrl`                             | The Dynatrace API Base Url, like `https://{your-environment-id}.live.dynatrace.com/api`                                                                       | yes      |                                                           |
-| `STEADYBIT_EXTENSION_UI_BASE_URL`          | `dynatrace.uiBaseUrl`                              | The Dynatrace UI base URL, like `https://{your-environment-id}.apps.dynatrace.com/ui`                                                                         | yes      |                                                           |
-| `STEADYBIT_EXTENSION_UI_PROBLEMS_PATH`     | `dynatrace.uiProblemsPath`                         | The Dynatrace UI Path to the problem details page. The extension will render the link to the problems like this `{uiBaseUrl}{uiProblemsPath};pid={problemId}` | yes      | /apps/dynatrace.classic.problems/#problems/problemdetails |
-| `STEADYBIT_EXTENSION_API_TOKEN`            | `dynatrace.apiToken` or `dynatrace.existingSecret` | The Dynatrace [API Token](https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authentication#create-token), see the required scopes below      | yes      |                                                           |
-| `STEADYBIT_EXTENSION_INSECURE_SKIP_VERIFY` | `dynatrace.insecureSkipVerify`                     | To not check certificate for on-prem dynatrace installations                                                                                                  | false    | false                                                     |
+| Environment Variable                       | Helm value                                         | Meaning                                                                                                                                                                                                                | Required | Default                                                   |
+|--------------------------------------------|----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-----------------------------------------------------------|
+| `STEADYBIT_EXTENSION_API_BASE_URL`         | `dynatrace.apiBaseUrl`                             | The Dynatrace API base URL, ending in `/api`, like `https://{your-environment-id}.live.dynatrace.com/api`. For Managed see [Dynatrace Managed](#dynatrace-managed)                                                     | yes      |                                                           |
+| `STEADYBIT_EXTENSION_UI_BASE_URL`          | `dynatrace.uiBaseUrl`                              | The Dynatrace UI base URL, like `https://{your-environment-id}.apps.dynatrace.com/ui`. For Managed see [Dynatrace Managed](#dynatrace-managed)                                                                         | yes      |                                                           |
+| `STEADYBIT_EXTENSION_UI_PROBLEMS_PATH`     | `dynatrace.uiProblemsPath`                         | The Dynatrace UI path to the problem details page. The extension will render the link to the problems like this `{uiBaseUrl}{uiProblemsPath};pid={problemId}`. For Managed see [Dynatrace Managed](#dynatrace-managed) | no       | /apps/dynatrace.classic.problems/#problems/problemdetails |
+| `STEADYBIT_EXTENSION_API_TOKEN`            | `dynatrace.apiToken` or `dynatrace.existingSecret` | The Dynatrace [API Token](https://docs.dynatrace.com/docs/dynatrace-api/basics/dynatrace-api-authentication#create-token), see the required scopes below                                                               | yes      |                                                           |
+| `STEADYBIT_EXTENSION_INSECURE_SKIP_VERIFY` | `dynatrace.insecureSkipVerify`                     | To not check certificate for on-prem dynatrace installations, see [Importing your own certificates](#importing-your-own-certificates)                                                                                  | no       | false                                                     |
+
+Give both base URLs without a trailing slash: the extension appends paths starting with `/`.
 
 Beyond the settings above, this extension supports the configuration common to all Steadybit
 extensions:
@@ -28,6 +30,21 @@ extensions:
   tag discovered targets with a group, so enrichment rules only match within it.
 
 When installed as linux package this configuration is in`/etc/steadybit/extension-dynatrace`.
+
+## Dynatrace Managed
+
+For a Dynatrace Managed (on-premises) installation the URLs contain the environment, `/e/{your-environment-id}`:
+
+| Helm value                 | Dynatrace Managed                                   |
+|----------------------------|-----------------------------------------------------|
+| `dynatrace.apiBaseUrl`     | `https://{your-domain}/e/{your-environment-id}/api` |
+| `dynatrace.uiBaseUrl`      | `https://{your-domain}/e/{your-environment-id}`     |
+| `dynatrace.uiProblemsPath` | `/#problems/problemdetails`                         |
+
+- Through an Environment ActiveGate, the API base URL is `https://{your-activegate}:9999/e/{your-environment-id}/api`.
+- The default `uiProblemsPath` only fits SaaS; with it, the links to problems are broken. To verify the value, open
+  a problem in the Dynatrace UI: its URL is `{uiBaseUrl}{uiProblemsPath};pid={problemId}`.
+- For a certificate from an internal CA, see [Importing your own certificates](#importing-your-own-certificates).
 
 ## Dynatrace permissions
 
@@ -85,7 +102,7 @@ helm upgrade steadybit-extension-dynatrace \
 
 ## Importing your own certificates
 
-You may want to import your own certificates for connecting to Gatling Enterprise with self-signed certificates. This can be done in two ways:
+You may want to import your own certificates for connecting to a Dynatrace installation with self-signed certificates or certificates from an internal CA. This can be done in two ways:
 
 ### Option 1: Using InsecureSkipVerify
 
@@ -137,12 +154,13 @@ information about extension registration and how to verify.
 
 ## Proxy
 
-To communicate to Dynatrace via a proxy, we need the environment variable `https_proxy` to be set.
+To communicate to Dynatrace via a proxy, set the environment variable `HTTPS_PROXY` (or `HTTP_PROXY` for a
+Dynatrace reached via `http`). Hosts listed in `NO_PROXY` are reached directly.
 This can be set via helm using the extraEnv variable
 
 ```bash
 --set "extraEnv[0].name=HTTPS_PROXY" \
---set "extraEnv[0].value=https:\\user:pwd@CompanyProxy.com:8888"
+--set "extraEnv[0].value=http://user:pwd@proxy.example.com:8888"
 ```
 
 ## Version and revision

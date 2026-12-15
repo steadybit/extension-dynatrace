@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- fix: requests to Dynatrace use the proxy configured in `HTTPS_PROXY`/`HTTP_PROXY`; the proxy setting described in the README was ignored before
+- docs: the URLs to configure for Dynatrace Managed
+
 ## v1.0.42
 
 - fix: texts quote values and labels with double quotes instead of single quotes. This also changes the titles of the events sent to Dynatrace: update Dynatrace filters or alerts that match the old single-quoted titles
