@@ -213,7 +213,7 @@ func (s *Specification) do(url string, method string, body []byte) ([]byte, *htt
 		}
 	}
 
-	transport := &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: s.InsecureSkipVerify, RootCAs: rootPool}}
+	transport := &http.Transport{Proxy: http.ProxyFromEnvironment, TLSClientConfig: &tls.Config{InsecureSkipVerify: s.InsecureSkipVerify, RootCAs: rootPool}}
 	client := &http.Client{Transport: transport, Timeout: 30 * time.Second}
 
 	log.Debug().Str("url", url).Str("method", method).Msg("Requesting Dynatrace API")

@@ -157,12 +157,13 @@ information about extension registration and how to verify.
 
 ## Proxy
 
-To communicate to Dynatrace via a proxy, we need the environment variable `https_proxy` to be set.
+To communicate to Dynatrace via a proxy, set the environment variable `HTTPS_PROXY` (or `HTTP_PROXY` for a
+Dynatrace reached via `http`). Hosts listed in `NO_PROXY` are reached directly.
 This can be set via helm using the extraEnv variable
 
 ```bash
 --set "extraEnv[0].name=HTTPS_PROXY" \
---set "extraEnv[0].value=https:\\user:pwd@CompanyProxy.com:8888"
+--set "extraEnv[0].value=http://user:pwd@proxy.example.com:8888"
 ```
 
 ## Version and revision
