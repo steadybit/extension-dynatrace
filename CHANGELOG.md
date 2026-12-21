@@ -1,9 +1,19 @@
 # Changelog
 
-## Unreleased
+## v1.0.43
 
 - fix: requests to Dynatrace use the proxy configured in `HTTPS_PROXY`/`HTTP_PROXY`; the proxy setting described in the README was ignored before
 - docs: the URLs to configure for Dynatrace Managed
+
+### Dependency updates
+
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.17 → v1.4.19
+- github.com/steadybit/discovery-kit/go/discovery_kit_api v1.8.0 → v1.9.0
+- golang.org/x/net v0.63.0 → v0.64.0
+- k8s.io/api v0.37.2 → v0.37.3
+- k8s.io/apimachinery v0.37.2 → v0.37.3
+- k8s.io/client-go v0.37.2 → v0.37.3
+- k8s.io/streaming v0.37.2 → v0.37.3
 
 ## v1.0.42
 
